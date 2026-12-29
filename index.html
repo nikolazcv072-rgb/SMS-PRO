@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS-PRO</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="auth-screen" class="auth">
+    <form id="auth-form" class="auth__card">
+      <div class="auth__tabs">
+        <button id="tab-register" type="button" class="auth__tab active">Регистрация</button>
+        <button id="tab-login" type="button" class="auth__tab">Вход</button>
+      </div>
+
+      <p id="auth-error" class="auth__error hidden"></p>
+
+      <input id="reg-name" type="text" placeholder="Ваш никнейм" required />
+      <input id="reg-email" type="email" placeholder="Email" required />
+      <input id="reg-pass" type="password" placeholder="Пароль (от 4 символов)" minlength="4" required />
+      <button id="auth-submit" type="submit">Создать аккаунт</button>
+    </form>
+  </section>
+
+  <div id="chat-screen" class="messenger hidden">
+    <aside class="sidebar">
+      <div class="sidebar__top">
+        <span id="user-badge" class="sidebar__me">Вы</span>
+        <button id="logout-btn" type="button" class="logout-btn">Выйти</button>
+      </div>
+      <div class="sidebar__title">Участники</div>
+      <ul id="users-list" class="users-list"></ul>
+    </aside>
+
+    <section class="chat">
+      <header class="chat__header">
+        <div class="chat__peer">
+          <span id="peer-avatar" class="avatar">?</span>
+          <div>
+            <div id="peer-name" class="chat__peer-name">Выберите участника</div>
+            <div id="peer-status" class="chat__peer-status">ожидание</div>
+          </div>
+        </div>
+      </header>
+
+      <main id="messages" class="chat__messages"></main>
+
+      <div id="emoji-panel" class="emoji-panel hidden">
+        <span>😀</span><span>😂</span><span>😍</span><span>😎</span><span>🔥</span>
+        <span>👍</span><span>❤️</span><span>🎉</span><span>🤔</span><span>😢</span>
+        <span>🙏</span><span>💯</span><span>🚀</span><span>👀</span><span>🤝</span>
+      </div>
+
+      <form id="form" class="chat__form">
+        <input id="image-input" type="file" accept="image/*" class="hidden" />
+        <button id="attach-btn" type="button" class="icon-btn" title="Отправить картинку">📎</button>
+        <button id="emoji-btn" type="button" class="icon-btn" title="Эмодзи">😊</button>
+        <input id="input" type="text" placeholder="Напишите сообщение..." autocomplete="off" />
+        <button id="voice-btn" type="button" class="icon-btn" title="Голосовое сообщение">🎤</button>
+        <button type="submit" class="send-btn">Отправить</button>
+      </form>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
